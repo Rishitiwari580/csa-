@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Computer Architecture Explorer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f5f7fa;
+      color: #333;
+    }
+    header {
+      background: #2c3e50;
+      color: #fff;
+      padding: 15px;
+      text-align: center;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      background: #34495e;
+      flex-wrap: wrap;
+    }
+    nav button {
+      background: transparent;
+      border: none;
+      color: #fff;
+      padding: 14px 20px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    nav button:hover {
+      background: #1abc9c;
+    }
+    section {
+      display: none;
+      padding: 20px;
+      animation: fadeIn 0.6s;
+      line-height: 1.6;
+    }
+    section.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+    .card {
+      background: #fff;
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .bitwise-input {
+      margin: 10px 0;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    input[type=text] {
+      padding: 5px;
+      width: 160px;
+    }
+    button.action {
+      background: #1abc9c;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Interactive Computer Architecture Explorer</h1>
+    <p>By Rishi Tiwari | DBS Global University</p>
+  </header>
+
+  <nav>
+    <button onclick="showSection('units')">Functional Units</button>
+    <button onclick="showSection('von')">Von Neumann</button>
+    <button onclick="showSection('float')">Floating Point & Bitwise</button>
+  </nav>
+
+  <!-- Functional Units -->
+  <section id="units" class="active">
+    <h2>Functional Units of a Computer</h2>
+    <p>Every computer system is divided into functional units that perform specific roles. Understanding these units helps us see how input is transformed into meaningful output.</p>
+    <div class="card"><b>Input Unit:</b> Collects raw data from input devices like keyboard, mouse, and scanner, and converts it into a form understandable by the computer.</div>
+    <div class="card"><b>Output Unit:</b> Displays results using monitor, printers, speakers, and projectors. These make processed information accessible to humans.</div>
+    <div class="card"><b>Arithmetic Logic Unit (ALU):</b> Executes arithmetic operations (addition, subtraction, multiplication, division) and logic operations (AND, OR, comparisons).</div>
+    <div class="card"><b>Control Unit (CU):</b> Directs the flow of instructions, acting like a traffic police inside the CPU. It tells input, memory, and ALU when and how to work together.</div>
+    <div class="card"><b>Memory Unit:</b> Stores both data and instructions. Includes RAM (temporary) and secondary storage (permanent).</div>
+  </section>
+
+  <!-- Von Neumann Architecture -->
+  <section id="von">
+    <h2>Von Neumann Architecture</h2>
+    <p>The Von Neumann model is the foundation of modern computing. It proposes a single memory unit that stores both data and instructions, and a sequential execution process.</p>
+    <div class="card">
+      <b>Stepwise Execution Flow:</b>
+      <ol>
+        <li><b>Fetch:</b> Instruction is fetched from memory.</li>
+        <li><b>Decode:</b> Control Unit interprets the instruction.</li>
+        <li><b>Execute:</b> ALU performs computation or logic operation.</li>
+        <li><b>Store:</b> Result is stored back to memory or sent to output.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <b>Example:</b> Suppose the instruction is <code>ADD R1, R2</code>.
+      <ul>
+        <li>Fetch: Instruction <code>ADD</code> is fetched.</li>
+        <li>Decode: CU identifies that ALU must add R1 and R2.</li>
+        <li>Execute: ALU performs binary addition.</li>
+        <li>Store: Result goes back to R1 or memory.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Floating Point & Bitwise -->
+  <section id="float">
+    <h2>Floating Point & Bitwise Operations</h2>
+    <div class="card">
+      <h3>Floating Point Representation</h3>
+      <p>Floating point numbers are represented in IEEE 754 format. For 32-bit:</p>
+      <ul>
+        <li><b>1 bit:</b> Sign (0 = positive, 1 = negative)</li>
+        <li><b>8 bits:</b> Exponent (bias = 127)</li>
+        <li><b>23 bits:</b> Mantissa (fraction)</li>
+      </ul>
+      <p><b>Example:</b> 3.5 in binary = <code>0 10000000 11000000000000000000000</code></p>
+    </div>
+
+    <div class="card">
+      <h3>Bitwise Operations Demo</h3>
+      <p>Enter two binary numbers to see results of AND, OR, XOR, NOT, and Shifts.</p>
+      <div class="bitwise-input">
+        <input type="text" id="bin1" placeholder="Binary 1 (e.g. 1010)">
+        <input type="text" id="bin2" placeholder="Binary 2 (e.g. 1100)">
+      </div>
+      <button class="action" onclick="bitwiseOps()">Compute</button>
+      <pre id="bitwiseResult"></pre>
+    </div>
+
+    <div class="card">
+      <h3>Reflection on AI Usage</h3>
+      <p>AI tools were used to generate explanations, block diagrams, and flowcharts. Visual support was planned but images are removed to keep this version text-only.</p>
+    </div>
+  </section>
+
+  <script>
+    function showSection(id) {
+      document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    function bitwiseOps() {
+      let b1 = document.getElementById('bin1').value;
+      let b2 = document.getElementById('bin2').value;
+      if (!b1 || !b2) {
+        alert("Enter two binary numbers!");
+        return;
+      }
+      let n1 = parseInt(b1, 2);
+      let n2 = parseInt(b2, 2);
+      let result = `AND: ${(n1 & n2).toString(2)}\nOR: ${(n1 | n2).toString(2)}\nXOR: ${(n1 ^ n2).toString(2)}\nNOT (bin1): ${(~n1 >>> 0).toString(2).slice(-b1.length)}\nSHIFT LEFT (bin1<<1): ${(n1 << 1).toString(2)}\nSHIFT RIGHT (bin1>>1): ${(n1 >> 1).toString(2)}`;
+      document.getElementById('bitwiseResult').textContent = result;
+    }
+  </script>
+</body>
+</html>
